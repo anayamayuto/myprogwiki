@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>編集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8 text-blue-600">メモの編集</h1>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <form action="{{ url_for('update_snippet', id=s.id) }}" method="POST" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">タイトル</label>
+                    <input type="text" name="title" value="{{ s.title }}" required class="w-full border border-gray-300 rounded px-3 py-2">
+                </div>
+        
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">言語</label>
+                        <input type="text" name="language" value="{{ s.language }}" class="w-full border border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600">タグ</label>
+                        <input type="text" name="tag" value="{{ s.tag }}" class="w-full border border-gray-300 rounded px-3 py-2">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-600">コード/内容</label>
+                    <textarea name="content" required rows="10" class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-sm">{{ s.content }}</textarea>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white font-bold py-2 rounded hover:bg-green-700 transition">
+                        更新を保存する
+                    </button>
+                    <a href="{{ url_for('index') }}" class="flex-1 bg-gray-500 text-white font-bold py-2 rounded text-center hover:bg-gray-600 transition">
+                        キャンセル
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

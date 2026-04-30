@@ -56,5 +56,51 @@ def add_snippet():
     # 5. 完了したら、トップ画面（一覧）に戻る
     return redirect(url_for('index'))
 
+@app.route('/delete/<int:id>', methods=['POST'])
+def delete_snippet(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+    
+    # IDを指定して削除
+    cur.execute('DELETE FROM snippets WHERE id = %s', (id,))
+    
+    conn.commit()
+    cur.close()
+    conn.close()
+    
+    return redirect(url_for('index'))
+
+# 1. 編集画面を表示する（GET）
+@app.route('/edit/<int:id>')
+def edit_snippet(id):
+    conn = get_db_connection()
+    cur = conn.cursor(cursor_factory=RealDictCursor)
+    cur.execute('SELECT * FROM snippets WHERE id = %s', (id,))
+    snippet = cur.fetchone()
+    cur.close()
+    conn.close()
+    # データを edit.html に渡す
+    return render_template('edit.html', s=snippet)
+
+# 2. データを更新する（POST）
+@app.route('/update/<int:id>', methods=['POST'])
+def update_snippet(id):
+    title = request.form.get('title')
+    content = request.form.get('content')
+    language = request.form.get('language')
+    tag = request.form.get('tag')
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+    # UPDATE文で、指定したIDのデータを書き換える
+    cur.execute(
+        'UPDATE snippets SET title=%s, content=%s, language=%s, tag=%s WHERE id=%s',
+        (title, content, language, tag, id)
+    )
+    conn.commit()
+    cur.close()
+    conn.close()
+    return redirect(url_for('index'))
+
 if __name__ == '__main__':
     app.run(debug=True)
